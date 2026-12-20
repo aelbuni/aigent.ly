@@ -20,37 +20,11 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: monorepoRoot,
   },
-
-  /**
-   * Content negotiation for agents: a page URL requested with
-   * `Accept: text/markdown` is served by app/md/[[...path]]/route.ts. Browsers
-   * never send that Accept value, so they keep getting HTML.
-   *
-   * Excluded from the rewrite: /md itself (no loop), /_next, /api, /admin and
-   * any path containing a dot (sitemap.xml, robots.txt, llms.txt, .well-known/*,
-   * favicons), so agents that send the header on every request still reach them.
-   */
-  async rewrites() {
-    const wantsMarkdown = [
-      { type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" },
-    ];
-    return {
-      beforeFiles: [
-        { source: "/", has: wantsMarkdown, destination: "/md" },
-        {
-          source: "/:path((?!md(?:/|$)|_next(?:/|$)|api(?:/|$)|admin(?:/|$)|.*\\.).+)",
-          has: wantsMarkdown,
-          destination: "/md/:path",
-        },
-      ],
-      afterFiles: [],
-      fallback: [],
-    };
-  },
-
-  /** The same URL now has two representations, so caches must key on Accept. */
-  async headers() {
-    return [{ source: "/:path*", headers: [{ key: "Vary", value: "Accept" }] }];
+  experimental: {
+    // Run PostCSS (Tailwind) in worker threads instead of a pool of spawned child processes.
+    // The Hostinger build panicked with "creating new process - node process exited before we
+    // could connect to it" while compiling admin.css; this avoids spawning that process.
+    turbopackPluginRuntimeStrategy: "workerThreads",
   },
 };
 
