@@ -8,6 +8,17 @@ import { RuleBodyPanel, type RuleBodyViewMode } from "@/components/rules/RuleBod
 import { MaterialSymbol } from "@/components/MaterialSymbol";
 import { threatReferenceUrl } from "@/lib/threat-links";
 import { getServerApiClient, tryInternal } from "@/lib/server-api";
+import type { Metadata } from "next";
+import { canonicalFor } from "@/lib/site";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  return { alternates: canonicalFor(`/rules/${slug}`) };
+}
 
 export const dynamic = "force-dynamic";
 

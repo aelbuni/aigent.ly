@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 
 import { listLayersWithStatsFromDb, listStacksFromDb } from "@/lib/catalog-from-db";
 import { SummarizerDemo } from "./SummarizerDemo";
+import { canonicalFor } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: canonicalFor("/demo/summarizer"),
   title: "Guardrail Composer Demo | Aigent.ly",
   description:
     "Pick your stack, protection layers, and IDE. Watch a canonical merged guardrail compose itself in real time.",

@@ -12,6 +12,17 @@ import {
 } from "@/lib/catalog-from-db";
 import { mergeStackOverviewFromApi, severityChipClass } from "@/lib/stack-overview-content";
 import { getServerApiClient, tryInternal } from "@/lib/server-api";
+import type { Metadata } from "next";
+import { canonicalFor } from "@/lib/site";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ stack: string }>;
+}): Promise<Metadata> {
+  const { stack } = await params;
+  return { alternates: canonicalFor(`/stacks/${stack}`) };
+}
 
 type StackDetail = components["schemas"]["StackDetail"];
 type StackOverviewResponse = components["schemas"]["StackOverviewResponse"];

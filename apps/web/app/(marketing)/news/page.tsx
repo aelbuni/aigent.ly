@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 
 import { MaterialSymbol } from "@/components/MaterialSymbol";
 import { listArticlesFromDb, type ArticleCard } from "@/lib/catalog-from-db";
+import { canonicalFor } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: canonicalFor("/news"),
   title: "Security News | Aigent.ly",
   description:
     "Latest security threats, breach reports, and vulnerability disclosures — curated for developers building secure AI-assisted applications.",

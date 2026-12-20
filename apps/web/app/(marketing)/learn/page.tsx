@@ -4,8 +4,10 @@ import Link from "next/link";
 import { MaterialSymbol } from "@/components/MaterialSymbol";
 
 import styles from "./learn.module.css";
+import { canonicalFor } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: canonicalFor("/learn"),
   title: "The Honest Answer | Aigent.ly Learn",
   description: "Aigent.ly Learn: LLMs in production defense and why rules need a system of record.",
 };

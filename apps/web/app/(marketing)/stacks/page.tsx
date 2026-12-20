@@ -6,6 +6,15 @@ import { listStacksFromDb } from "@/lib/catalog-from-db";
 import { getServerApiClient, tryInternal } from "@/lib/server-api";
 
 import type { components } from "@aigently/api-client";
+import type { Metadata } from "next";
+import { canonicalFor } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Stacks",
+  description:
+    "Technology stacks with CVE-backed security guardrails for AI coding tools: Next.js, Express, FastAPI, NestJS, Nuxt, React, Django, Rails, Go, iOS, Android and AI/LLM apps.",
+  alternates: canonicalFor("/stacks"),
+};
 
 export const dynamic = "force-dynamic";
 

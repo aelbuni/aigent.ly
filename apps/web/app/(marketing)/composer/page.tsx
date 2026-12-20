@@ -1,9 +1,11 @@
 import { listIdesAction, listStacksAction } from "@/app/actions/api-data";
 import { ComposerPageClient } from "@/components/composer/ComposerPageClient";
+import { canonicalFor } from "@/lib/site";
 
 export const metadata = {
   title: "Rule Composer",
   description: "Generate a stack-matched security guardrail file for Claude Code, Cline, Cursor, GitHub Copilot, or Windsurf in under a minute. Free, no sign-up required.",
+  alternates: canonicalFor("/composer"),
 };
 
 export default async function ComposerPage() {
