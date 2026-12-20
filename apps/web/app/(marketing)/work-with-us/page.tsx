@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MaterialSymbol } from "@/components/MaterialSymbol";
+import { canonicalFor } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: canonicalFor("/work-with-us"),
   title: "Contribute | Aigent.ly",
   description:
     "Help make AI-generated code safer. Contribute a stack, sharpen CVE patterns, or improve the MCP server — the catalog is fully open source.",

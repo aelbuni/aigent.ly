@@ -16,6 +16,15 @@ import {
 } from "@/lib/rules-directory-showcase";
 import { parseRulesDirectorySearch } from "@/lib/rules-directory-url";
 import { getServerApiClient, tryInternal } from "@/lib/server-api";
+import type { Metadata } from "next";
+import { canonicalFor } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Rules directory",
+  description:
+    "Browse CVE-backed security rules for AI coding assistants, filterable by stack and rule type.",
+  alternates: canonicalFor("/rules"),
+};
 
 export const dynamic = "force-dynamic";
 

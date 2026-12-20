@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 
 import { HomeView } from "@/components/home/HomeView";
+import { JsonLd } from "@/components/seo/JsonLd";
 import {
   countDistinctThreatsOnLaunchStacks,
   listLaunchStacksFromDb,
   listTopThreatsForHomepage,
 } from "@/lib/catalog-from-db";
+import { canonicalFor, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
+import { graph, softwareApplicationNode, webPageNode } from "@/lib/structured-data";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +18,7 @@ export const metadata: Metadata = {
   },
   description:
     "Open-source vulnerability prevention layer for AI-generated code. Daily CVE updates from NVD, GHSA, and CISA KEV — injected directly into Cursor, Claude Code, Windsurf, and Copilot.",
+  alternates: canonicalFor("/"),
   openGraph: {
     title: "Aigent.ly — Vulnerability Prevention for AI-Generated Code",
     description:
@@ -51,10 +55,18 @@ export default async function Home() {
   }
 
   return (
-    <HomeView
-      launchStacks={launchStacks}
-      verifiedThreatCount={verifiedThreatCount}
-      topThreats={topThreats}
-    />
+    <>
+      <JsonLd
+        data={graph(
+          webPageNode({ path: "/", name: SITE_TITLE, description: SITE_DESCRIPTION }),
+          softwareApplicationNode()
+        )}
+      />
+      <HomeView
+        launchStacks={launchStacks}
+        verifiedThreatCount={verifiedThreatCount}
+        topThreats={topThreats}
+      />
+    </>
   );
 }

@@ -12,6 +12,15 @@ import {
   type ThreatFeedPage,
 } from "@/lib/catalog-from-db";
 import { toFeedItem, type ThreatFeedItem } from "@/lib/threats-showcase";
+import type { Metadata } from "next";
+import { canonicalFor } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Threat feed",
+  description:
+    "Live feed of vulnerabilities from NVD, GHSA, CISA KEV, OSV, npm Audit and EPSS that affect the stacks Aigent.ly covers.",
+  alternates: canonicalFor("/threats"),
+};
 
 export const dynamic = "force-dynamic";
 
