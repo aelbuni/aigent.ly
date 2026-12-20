@@ -41,7 +41,7 @@
     "jsvectormap": "^1.7.0",
     "lucide-react": "^1.16.0",
     "next": "^16.4.5",
-    "next-auth": "^5.0.0-beta.32",
+    "next-auth": "^5.0.0-beta.31",
     "next-themes": "^0.4.6",
     "nextjs-toploader": "^3.9.17",
     "pg": "^8.20.0",
