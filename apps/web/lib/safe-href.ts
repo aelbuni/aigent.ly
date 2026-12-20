@@ -1,4 +1,15 @@
 /**
+ * Escape text for use as Markdown link text, `[text](…)`.
+ *
+ * The backslash has to be escaped along with the brackets. Escaping only `[` and `]` turns an
+ * input `\]` into `\\]`: the two backslashes become one literal backslash and the `]` is bare
+ * again, so it ends the link text early. Doing all three in one pass avoids re-escaping.
+ */
+export function escapeLinkText(text: string): string {
+  return text.replace(/[\\[\]]/g, "\\$&");
+}
+
+/**
  * A link target that is safe inside Markdown `[text](target)`.
  *
  * Some of what we link to (threat source URLs) comes from third-party advisory feeds. In

@@ -12,7 +12,7 @@ import {
 } from "@/lib/catalog-from-db";
 import { COMPANY_PAGES, type CompanyPage } from "@/lib/company-content";
 import { HERO, MCP_SECTION, STAT_TILES, THREE_USPS } from "@/lib/home-marketing-content";
-import { safeHref } from "@/lib/safe-href";
+import { escapeLinkText, safeHref } from "@/lib/safe-href";
 import { absoluteUrl, LEGAL_LAST_UPDATED, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 import { threatReferenceUrl, type ThreatLinkFields } from "@/lib/threat-links";
 
@@ -66,7 +66,7 @@ const INTERACTIVE_PAGES: Record<string, { title: string; description: string }> 
 // ---------------------------------------------------------------- helpers
 
 const oneLine = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
-const label = (s: string | null | undefined) => oneLine(s).replace(/([[\]])/g, "\\$1");
+const label = (s: string | null | undefined) => escapeLinkText(oneLine(s));
 const link = (text: string, path: string) => `[${label(text)}](${absoluteUrl(path)})`;
 
 /** Site path to absolute URL, anything else through `safeHref`. Null means "do not link". */
