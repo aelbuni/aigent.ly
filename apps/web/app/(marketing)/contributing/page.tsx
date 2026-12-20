@@ -1,4 +1,13 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+import { canonicalFor } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Contributing CVE evidence",
+  description:
+    "What a stack needs to launch: real, verifiable CVE or GHSA rows with source URLs, mapped to rules.",
+  alternates: canonicalFor("/contributing"),
+};
 
 export default function ContributingPage() {
   return (

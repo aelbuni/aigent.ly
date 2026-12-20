@@ -7,10 +7,12 @@ import {
 } from "@/lib/catalog-from-db";
 import { enrichApiRule, type RuleDirectoryCard, type RuleLayer } from "@/lib/rules-directory-showcase";
 import { ExploreClient } from "./ExploreClient";
+import { canonicalFor } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  alternates: canonicalFor("/explore"),
   title: "Explore Guardrails",
   description:
     "Browse and filter AI coding guardrails by rule type and stack. See coverage depth at a glance.",

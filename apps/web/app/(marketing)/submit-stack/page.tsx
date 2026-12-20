@@ -6,6 +6,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
+import type { Metadata } from "next";
+import { canonicalFor } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Submit a stack",
+  description:
+    "Propose a new technology stack for the Aigent.ly catalog.",
+  alternates: canonicalFor("/submit-stack"),
+};
 
 async function submitStackAction(formData: FormData) {
   "use server";
