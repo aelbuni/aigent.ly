@@ -12,7 +12,9 @@ import {
 } from "@/lib/catalog-from-db";
 import { COMPANY_PAGES, type CompanyPage } from "@/lib/company-content";
 import { HERO, MCP_SECTION, STAT_TILES, THREE_USPS } from "@/lib/home-marketing-content";
+import { safeHref } from "@/lib/safe-href";
 import { absoluteUrl, LEGAL_LAST_UPDATED, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
+import { threatReferenceUrl, type ThreatLinkFields } from "@/lib/threat-links";
 
 /**
  * Markdown representation of the public site, served when a client sends
@@ -66,6 +68,15 @@ const INTERACTIVE_PAGES: Record<string, { title: string; description: string }> 
 const oneLine = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim();
 const label = (s: string | null | undefined) => oneLine(s).replace(/([[\]])/g, "\\$1");
 const link = (text: string, path: string) => `[${label(text)}](${absoluteUrl(path)})`;
+
+/** Site path to absolute URL, anything else through `safeHref`. Null means "do not link". */
+const hrefFor = (target: string) => (target.startsWith("/") ? absoluteUrl(target) : safeHref(target));
+
+/** `[name](url)` when the threat has a usable reference URL, otherwise the bare name. */
+function threatName(t: ThreatLinkFields & { name: string }): string {
+  const href = safeHref(threatReferenceUrl(t));
+  return href ? `[${label(t.name)}](${href})` : label(t.name);
+}
 const clip = (s: string, max: number) => (s.length > max ? `${s.slice(0, max)}\n\n[truncated]` : s);
 const source = (path: string) => `\n---\nSource: ${absoluteUrl(path)}\n`;
 
@@ -84,7 +95,10 @@ function companyPageMarkdown(page: CompanyPage): string {
     if (block.bullets?.length) out.push(...block.bullets.map((b) => `- ${b}`), "");
     if (block.links?.length) {
       out.push(
-        ...block.links.map((l) => `- [${l.label}](${l.href.startsWith("/") ? absoluteUrl(l.href) : l.href})`),
+        ...block.links.map((l) => {
+          const href = hrefFor(l.href);
+          return href ? `- [${label(l.label)}](${href})` : `- ${label(l.label)}`;
+        }),
         ""
       );
     }
@@ -118,8 +132,8 @@ async function homeMarkdown(): Promise<string> {
     "",
   ];
   for (const usp of THREE_USPS) {
-    const href = usp.href.startsWith("/") ? absoluteUrl(usp.href) : usp.href;
-    out.push(`### [${label(usp.title)}](${href})`, "", usp.body, "");
+    const href = hrefFor(usp.href);
+    out.push(href ? `### [${label(usp.title)}](${href})` : `### ${label(usp.title)}`, "", usp.body, "");
   }
 
   out.push("## By the numbers", "");
@@ -136,7 +150,7 @@ async function homeMarkdown(): Promise<string> {
   if (topThreats.length) {
     out.push("## Latest critical and high threats", "");
     for (const t of topThreats) {
-      const name = t.sourceUrl ? `[${label(t.name)}](${t.sourceUrl})` : label(t.name);
+      const name = threatName(t);
       const meta = [t.severity, t.cveId, t.isActivelyExploited ? "actively exploited" : null, t.stackNames.join(", ")]
         .filter(Boolean)
         .join(" · ");
@@ -225,7 +239,7 @@ async function ruleDetailMarkdown(slug: string): Promise<MarkdownResult> {
   if (rule.linkedThreats?.length) {
     out.push("## Linked threats", "");
     for (const t of rule.linkedThreats.slice(0, 50)) {
-      const name = t.sourceUrl ? `[${label(t.name)}](${t.sourceUrl})` : label(t.name);
+      const name = threatName(t);
       out.push(`- ${name}${t.cveId ? ` (${t.cveId})` : ""}`);
     }
     out.push("");
@@ -237,7 +251,7 @@ async function threatsMarkdown(): Promise<string> {
   const { items, total } = await listThreatsPagedFromDb({ sort: "severity", perPage: 50, page: 1 });
   const out = ["# Threat feed", "", `Showing ${items.length} of ${total} tracked threats, most severe first.`, ""];
   for (const t of items) {
-    const name = t.sourceUrl ? `[${label(t.name)}](${t.sourceUrl})` : label(t.name);
+    const name = threatName(t);
     const meta = [t.severity, t.cveId ?? t.externalId, t.isActivelyExploited ? "actively exploited" : null]
       .filter(Boolean)
       .join(" · ");
