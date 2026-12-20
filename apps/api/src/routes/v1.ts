@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import type { FastifyInstance } from "fastify";
 import swagger from "@fastify/swagger";
 import swaggerUi from "@fastify/swagger-ui";
-import yaml from "js-yaml";
+import { load as loadYaml } from "js-yaml";
 
 import { sendProblem } from "../lib/problem.js";
 import { buildComposerMarkdownExport, buildSkillMdExport } from "../services/composerExport.js";
@@ -36,7 +36,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 function loadOpenApiDocument() {
   const specPath = join(__dirname, "../../../../specs/openapi.yaml");
   const raw = readFileSync(specPath, "utf8");
-  const root = yaml.load(raw) as Record<string, unknown>;
+  const root = loadYaml(raw) as Record<string, unknown>;
   const { paths: _p, ...rest } = root;
   return rest;
 }
