@@ -20,6 +20,12 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: monorepoRoot,
   },
+  experimental: {
+    // Run PostCSS (Tailwind) in worker threads instead of a pool of spawned child processes.
+    // The Hostinger build panicked with "creating new process - node process exited before we
+    // could connect to it" while compiling admin.css; this avoids spawning that process.
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
 };
 
 export default nextConfig;
