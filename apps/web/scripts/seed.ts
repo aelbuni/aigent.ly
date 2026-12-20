@@ -80,11 +80,24 @@ type ThreatStackFile = {
 
 // Stack metadata is now in STACK_REGISTRY (packages/mvp-catalog/src/stack-registry.ts)
 
+/** Lower-cased hostname and path of an absolute URL, or empty strings when it does not parse. */
+function parseUrlParts(url: string): { host: string; path: string } {
+  try {
+    const u = new URL(url);
+    return { host: u.hostname.toLowerCase(), path: u.pathname.toLowerCase() };
+  } catch {
+    return { host: "", path: "" };
+  }
+}
+
+/** True for `domain` itself or any subdomain of it. A substring test would also accept `evil.com/domain`. */
+const isHostOrSubdomain = (host: string, domain: string) => host === domain || host.endsWith(`.${domain}`);
+
 function mapThreatSource(raw: string | null | undefined, sourceUrl: string): "ghsa" | "nvd" | "osv" | "cisa_kev" {
-  const u = sourceUrl.toLowerCase();
-  if (u.includes("nvd.nist.gov")) return "nvd";
-  if (u.includes("cisa.gov")) return "cisa_kev";
-  if (u.includes("github.com/advisories") || raw === "npm") return "ghsa";
+  const { host, path } = parseUrlParts(sourceUrl);
+  if (isHostOrSubdomain(host, "nvd.nist.gov")) return "nvd";
+  if (isHostOrSubdomain(host, "cisa.gov")) return "cisa_kev";
+  if ((isHostOrSubdomain(host, "github.com") && path.startsWith("/advisories")) || raw === "npm") return "ghsa";
   return "osv";
 }
 

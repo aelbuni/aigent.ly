@@ -82,19 +82,22 @@ async function fetchArticleText(url: string): Promise<{
     html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1] ??
     "Unknown Title";
 
-  // Strip scripts, styles, nav, footer, then all remaining tags
+  // Strip scripts, styles, nav, footer, then all remaining tags. An end tag may carry
+  // whitespace or attributes (`</script >`, `</script foo>`) and browsers still honour it,
+  // so each pattern accepts anything up to the closing ">".
   const bodyText = html
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<nav[\s\S]*?<\/nav>/gi, " ")
-    .replace(/<footer[\s\S]*?<\/footer>/gi, " ")
-    .replace(/<header[\s\S]*?<\/header>/gi, " ")
+    .replace(/<script\b[\s\S]*?<\/script[^>]*>/gi, " ")
+    .replace(/<style\b[\s\S]*?<\/style[^>]*>/gi, " ")
+    .replace(/<nav\b[\s\S]*?<\/nav[^>]*>/gi, " ")
+    .replace(/<footer\b[\s\S]*?<\/footer[^>]*>/gi, " ")
+    .replace(/<header\b[\s\S]*?<\/header[^>]*>/gi, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
+    // Last, so "&amp;lt;" decodes to the text "&lt;" and not on to "<".
+    .replace(/&amp;/g, "&")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 8000); // Cap — enough context for Claude
