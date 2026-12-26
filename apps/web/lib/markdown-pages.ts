@@ -282,6 +282,9 @@ function notFound(path: string): MarkdownResult {
 // ---------------------------------------------------------------- router
 
 /**
+ * Adding a page here? Also add it to MARKDOWN_PAGES in next.config.ts, or
+ * `Accept: text/markdown` on that URL will keep returning HTML.
+ *
  * @param segments URL path segments, for example ["stacks", "nextjs"]. Empty means the home page.
  */
 export async function renderMarkdown(segments: string[]): Promise<MarkdownResult> {
