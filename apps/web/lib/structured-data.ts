@@ -1,10 +1,12 @@
 import {
   absoluteUrl,
   CONTACT_EMAIL,
+  CONTACT_TELEPHONE,
   GITHUB_URL,
   LICENSE_URL,
   MCP_SERVER_VERSION,
   NPM_URL,
+  POSTAL_ADDRESS,
   SITE_DESCRIPTION,
   SITE_NAME,
   SITE_TITLE,
@@ -23,8 +25,21 @@ export function graph(...nodes: JsonLdNode[]): JsonLdNode {
   return { "@context": "https://schema.org", "@graph": nodes };
 }
 
-/** Who we are. Contact details here are what agents read without scraping the page. */
+/** schema.org PostalAddress from whichever address fields are set, or null if none are. */
+function postalAddressNode(): JsonLdNode | null {
+  const fields = Object.entries(POSTAL_ADDRESS)
+    .map(([key, value]) => [key, value?.trim()] as const)
+    .filter(([, value]) => value);
+  return fields.length ? { "@type": "PostalAddress", ...Object.fromEntries(fields) } : null;
+}
+
+/**
+ * Who we are. Contact details here are what agents read without scraping the page.
+ * `telephone` and `address` appear only when set in lib/site.ts, never as placeholders.
+ */
 export function organizationNode(): JsonLdNode {
+  const telephone = CONTACT_TELEPHONE.trim();
+  const address = postalAddressNode();
   return {
     "@type": "Organization",
     "@id": ORGANIZATION_ID,
@@ -38,11 +53,14 @@ export function organizationNode(): JsonLdNode {
       height: 512,
     },
     email: CONTACT_EMAIL,
+    ...(telephone ? { telephone } : {}),
+    ...(address ? { address } : {}),
     contactPoint: [
       {
         "@type": "ContactPoint",
         contactType: "customer support",
         email: CONTACT_EMAIL,
+        ...(telephone ? { telephone } : {}),
         url: absoluteUrl("/contact"),
         availableLanguage: "en",
       },

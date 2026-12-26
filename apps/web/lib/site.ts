@@ -17,6 +17,29 @@ export const SITE_DESCRIPTION =
 /** Public contact address (also shown on /work-with-us). */
 export const CONTACT_EMAIL = "hello@aigent.ly";
 
+/**
+ * Public telephone number for the Organization JSON-LD node, international
+ * format (for example "+15551234567"). Empty means "not published": the field
+ * is left out. Never put a placeholder here, it would be served as real.
+ */
+export const CONTACT_TELEPHONE: string = "";
+
+export type PostalAddressFields = {
+  streetAddress?: string;
+  addressLocality?: string;
+  addressRegion?: string;
+  postalCode?: string;
+  /** ISO 3166-1 alpha-2, for example "US". */
+  addressCountry?: string;
+};
+
+/**
+ * Public postal address for the Organization JSON-LD node. Any subset is
+ * fine (for example only country and city); empty means "not published".
+ * Only fill in what you are happy to make public.
+ */
+export const POSTAL_ADDRESS: PostalAddressFields = {};
+
 /** Public profiles. Only list profiles that actually exist: these feed `sameAs`. */
 export const GITHUB_URL = "https://github.com/aelbuni/aigently-catalog";
 export const GITHUB_SECURITY_URL = `${GITHUB_URL}/blob/main/SECURITY.md`;

@@ -18,6 +18,15 @@ import {
  * Aigent.ly does not host a remote MCP endpoint. The server is the npm package
  * below, run locally over stdio, so `remotes` is an explicit empty list and no
  * endpoint URL is advertised. Do not add one unless a real endpoint exists.
+ * Scanners that still require an endpoint URL will keep flagging this card
+ * until a streamable-HTTP server is actually deployed.
+ *
+ * Spec status (checked December 2026): SEP-1649 was carried forward as SEP-2127
+ * (Final). The final Server Card describes remote servers only (`remotes[].url`),
+ * leaves out tools and capabilities, and is found through an AI Catalog or at
+ * `<streamable-http-url>/server-card`, not under this path. This card keeps the
+ * earlier draft shape for clients that still read it. If a remote endpoint is
+ * ever published, add a SEP-2127 card for it rather than extending this one.
  */
 export const dynamic = "force-static";
 
